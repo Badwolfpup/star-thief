@@ -1,0 +1,30 @@
+name: Publish
+# A finished version is put on the branch "publish" for a moment. This makes a release of it and takes the branch away again.
+on:
+  push:
+    branches: [publish]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the version
+        run: |
+          cd version
+          value() { sed -n "1,/^$/s/^$1=//p" version.txt; }
+          name=$(value name); file=$(value file)
+          cat part.* > "$file"
+          [ "$(stat -c %s "$file")" = "$(value size)" ]
+          echo "$(value sha256)  $file" | sha256sum -c
+          sed '1,/^$/d' version.txt > ../notes.txt
+          # Somebody who only tries out whether this works leaves a file called "try".
+          how=--latest; [ ! -f try ] || how=--draft
+          gh release create "v$name" "$file" version.txt --target main --title "Star Thief $name" --notes-file ../notes.txt $how
+          [ ! -f try ] || gh release delete "v$name" --yes
+      - name: Take the branch away
+        if: always()
+        run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/publish"
