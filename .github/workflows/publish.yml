@@ -20,7 +20,12 @@ jobs:
           cat part.* > "$file"
           [ "$(stat -c %s "$file")" = "$(value size)" ]
           echo "$(value sha256)  $file" | sha256sum -c
-          sed '1,/^$/d' version.txt > ../notes.txt
+          # First the same button as in README.md, so that nobody has to look for the file under Assets.
+          {
+            echo "[<img src=\"https://github.com/$GITHUB_REPOSITORY/raw/main/pictures/download.png\" alt=\"Download Star Thief for Android (APK)\" width=\"300\">](https://github.com/$GITHUB_REPOSITORY/releases/download/v$name/$file)"
+            echo
+            sed '1,/^$/d' version.txt
+          } > ../notes.txt
           # Somebody who only tries out whether this works leaves a file called "try".
           how=--latest; [ ! -f try ] || how=--draft
           gh release create "v$name" "$file" version.txt --target main --title "Star Thief $name" --notes-file ../notes.txt $how
