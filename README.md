@@ -4,9 +4,9 @@ Somebody has taken the stars, and there is only one pilot awake.
 
 A game for Android in three parts that belong together:
 
-- **Space:** fly through ten galaxies, choose cards on the way and find out what the guardians are guarding.
+- **Space:** fly through seven galaxies, choose cards on the way and find out what the guardians are guarding.
 - **Planets:** land, take a walk, and meet everybody who has lost something.
-- **The dungeon:** fifty floors with a party of four, one turn at a time.
+- **The dungeon:** thirty-five floors with a party of four, one turn at a time.
 
 ![Flying through space, a fight on a planet, and a walk in the dungeon](pictures/game.jpg)
 
